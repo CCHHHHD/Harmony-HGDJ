@@ -62,14 +62,11 @@ export DEVECO_SDK_HOME="<DevEco Studio 安装目录>/sdk"
 - `entry-default-unsigned.hap` — 未签名发行包
 - `entry-default-signed.hap` — 签名包（需先配置签名）
 
-## 本地签名
+## 签名与安装
 
-本仓库**不包含任何签名证书、profile 或密钥密码**（`.gitignore` 已屏蔽）。要在真机安装，请用以下任一方式：
+本仓库**不包含、也不保留任何签名材料**：没有证书（.cer）、profile（.p7b）、密钥库（.jks）或密钥密码，`build-profile.json5` 中的 `signingConfigs` 为空。构建产物只有未签名 HAP。
 
-1. **DevEco Studio 自动签名**：File > Project Structure > Project > Signing Configs，勾选 Automatically generate signature，登录华为账号后自动生成并写入本地 `build-profile.json5`。
-2. **手动配置**：在本机 `build-profile.json5` 的 `app.signingConfigs` 中填入自己的 `certpath` / `profile` / `storeFile` 及密码，再构建 signed 包。
-
-签名配置属于本地私有信息，提交前请确认 `git status` 中没有证书文件被跟踪。
+签名由使用者自行完成：拿到 `entry-default-unsigned.hap` 后，用自己的华为调试证书和 profile 手动签装（DevEco Studio 的自动签名，或命令行 `hap-sign-tool` 均可）。签名材料请存放在本仓库目录之外，不要提交。
 
 ## 数据来源与声明
 
