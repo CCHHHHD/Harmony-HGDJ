@@ -1,0 +1,46 @@
+# ===== HarmonyOS / hvigor 构建产物 =====
+.hvigor/
+oh_modules/
+node_modules/
+**/build/
+**/.preview/
+*.hap
+*.hsp
+*.har
+*.abc
+
+# ===== 签名材料（绝对不能入库） =====
+sign/
+signature/
+*.p7b
+*.cer
+*.crt
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+local-signing-backup/
+
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.iml
+.settings/
+.project
+.classpath
+.history/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# ===== 日志与临时文件 =====
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig

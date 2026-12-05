@@ -1,0 +1,27 @@
+{
+  "app": {
+    // 签名配置不入版本库。
+    // 本机开发请用 DevEco Studio 的自动签名（File > Project Structure > Signing Configs），
+    // 或参照 README.md「本地签名」章节配置。CI/发布流程构建的是 unsigned HAP。
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        "compatibleSdkVersion": "6.1.0(23)",
+        "targetSdkVersion": "26.0.0",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": { "caseSensitiveCheck": true, "useNormalizedOHMUrl": true }
+        }
+      }
+    ],
+    "buildModeSet": [{ "name": "debug" }, { "name": "release" }]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [{ "name": "default", "applyToProducts": ["default"] }]
+    }
+  ]
+}

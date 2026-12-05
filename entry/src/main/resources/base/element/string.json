@@ -1,0 +1,11 @@
+{
+  "string": [
+    { "name": "app_name", "value": "黄果短剧" },
+    { "name": "module_desc", "value": "黄果短剧 VIP 版" },
+    { "name": "tab_home", "value": "首页" },
+    { "name": "tab_search", "value": "搜索" },
+    { "name": "tab_mine", "value": "我的" },
+    { "name": "detail_title", "value": "剧集详情" },
+    { "name": "player_title", "value": "正在播放" }
+  ]
+}

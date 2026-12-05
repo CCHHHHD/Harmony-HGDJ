@@ -1,0 +1,19 @@
+{
+  "color": [
+    { "name": "start_window_background", "value": "#F1F3F5" },
+    { "name": "page_bg", "value": "#F1F3F5" },
+    { "name": "surface_bg", "value": "#FFFFFF" },
+    { "name": "surface_secondary", "value": "#F5F5F7" },
+    { "name": "brand_primary", "value": "#0A59F7" },
+    { "name": "brand_accent", "value": "#FFB300" },
+    { "name": "on_surface", "value": "#E0000000" },
+    { "name": "on_surface_secondary", "value": "#99000000" },
+    { "name": "divider", "value": "#1F000000" },
+    { "name": "scrim", "value": "#33000000" },
+    { "name": "glass_panel", "value": "#50FFFFFF" },
+    { "name": "glass_border", "value": "#33FFFFFF" },
+    { "name": "hds_title_bar_scrolled_bg", "value": "#BFFFFFFF" },
+    { "name": "player_bg", "value": "#FF000000" },
+    { "name": "player_control", "value": "#FFFFFFFF" }
+  ]
+}
