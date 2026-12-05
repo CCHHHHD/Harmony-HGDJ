@@ -1,73 +1,26 @@
 # 黄果短剧 · HarmonyOS 原生版
 
-基于 HarmonyOS ArkTS + ArkUI（HDS）原生开发的短剧观看应用。相比 Flutter 版本，直接复用系统的 ArkUI 渲染、AVPlayer 播放器和网络栈，安装包体积从 ~105 MB 降到 ~200 KB。
+一个用 HarmonyOS ArkTS / ArkUI 原生实现的黄果短剧客户端。
 
-## 功能特性
+**定位：只做一个「能用」的最小系统。** 它是为了能正常看剧而重写的最小原生代码，功能比较少，但核心流程可用——能浏览、能搜索、能播放。不做多余的封装和扩展。
 
-- **首页**：热门剧集网格、状态/热度筛选、分页加载
-- **搜索**：关键词搜索短剧与演员
-- **详情**：剧集信息、选集列表、观看历史
-- **播放**：AVPlayer 原生播放、进度记忆与续播、±10 秒跳转
-- **播放控制**：倍速（1.0/1.25/1.5/2.0）、画面比例切换（原始比例/裁剪填充/拉伸铺满）、下一话
-- **自适应布局**：手机竖屏单栏；2in1/平板宽屏 HdsNavigation 自动分栏，左侧列表与右侧播放区之间可拖动分隔条调整宽度
-- **封面解密**：站点封面为 AES-128-CBC 密文，内置解密后转 PixelMap 显示
+## 上游项目
 
-## 技术栈
+本项目改写自 [wlx219/huangguo-vip-app](https://github.com/wlx219/huangguo-vip-app)（Flutter 版黄果短剧 VIP 去广告版）。原生版本是其独立重写实现，不是简单移植。
 
-| 项目 | 方案 |
-| --- | --- |
-| 语言 / UI | ArkTS + ArkUI，UIDesignKit（HdsNavigation / HdsTabs） |
-| 网络 | `@ohos.net.http` + `@kit.RemoteCommunicationKit` |
-| 播放 | `@ohos.multimedia.media` AVPlayer + XComponent |
-| 存储 | `@ohos.data.preferences` |
-| 架构 | 模块级 `NavPathStack` 单例导航 + ComponentV2 状态管理 |
-| SDK | compatibleSdk 6.1.0(23)，targetSdk 26 |
+## 功能
 
-## 目录结构
+- **首页**：剧集列表、状态/热度筛选、分页加载
+- **搜索**：按关键词找剧
+- **详情与选集**：查看剧集信息、选集
+- **播放**：原生 AVPlayer 播放、进度记忆与续播、±10 秒跳转、倍速（1.0/1.25/1.5/2.0）、画面比例切换、下一话
+- **观看历史**：本地保存的播放记录
+- **封面解密**：站点封面为 AES 密文，内置解密显示
 
-```
-huangguo/
-├── AppScope/                    # 应用级配置与图标
-├── entry/src/main/
-│   ├── ets/
-│   │   ├── api/                 # 接口层（ApiClient / 图片解密 / 偏好存储）
-│   │   ├── common/              # 主题 token、沉浸式窗口、导航栈、材质门禁
-│   │   ├── components/          # DramaCard / CryptoImage
-│   │   ├── entryability/        # EntryAbility
-│   │   ├── model/               # 数据模型
-│   │   └── pages/               # 首页/搜索/我的/详情/播放
-│   ├── resources/               # 字符串、颜色、媒体、页面配置
-│   └── module.json5
-├── build-profile.json5          # 构建配置（不含签名密钥）
-├── hvigorfile.ts
-└── oh-package.json5
-```
+支持手机竖屏；2in1/平板宽屏下为左侧列表 + 右侧播放区的分栏布局，分隔条可拖动。
 
-## 构建
+## 说明
 
-### DevEco Studio
+剧集数据和播放地址来自 `https://huangguoai.com` 的公开接口。项目仅用于个人学习与使用，请勿用于商业用途。站点接口或加密方式变化时，需同步调整 `entry/src/main/ets/api/` 下的代码。
 
-用 DevEco Studio 打开工程根目录，选择 `entry` 模块，Build > Build HAP(s)。
-
-### 命令行
-
-```bash
-export DEVECO_SDK_HOME="<DevEco Studio 安装目录>/sdk"
-<DevEco Studio 安装目录>/tools/hvigor/bin/hvigorw.bat \
-  assembleHap --mode module -p module=entry@default \
-  -p product=default -p buildMode=release --no-daemon
-```
-
-产物在 `entry/build/default/outputs/default/`：
-- `entry-default-unsigned.hap` — 未签名发行包
-- `entry-default-signed.hap` — 签名包（需先配置签名）
-
-## 签名与安装
-
-本仓库**不包含、也不保留任何签名材料**：没有证书（.cer）、profile（.p7b）、密钥库（.jks）或密钥密码，`build-profile.json5` 中的 `signingConfigs` 为空。构建产物只有未签名 HAP。
-
-签名由使用者自行完成：拿到 `entry-default-unsigned.hap` 后，用自己的华为调试证书和 profile 手动签装（DevEco Studio 的自动签名，或命令行 `hap-sign-tool` 均可）。签名材料请存放在本仓库目录之外，不要提交。
-
-## 数据来源与声明
-
-应用通过公开接口 `https://huangguoai.com` 获取剧集信息与播放地址；封面图片的 AES 解密参数来自站点前端脚本。本项目仅作技术学习与个人使用，请勿用于商业用途或绕过站点正常授权机制。若站点接口或加密方式变更，需同步调整 `api/ApiClient.ets` 与 `api/ImageCrypto.ets`。
+本仓库不含签名材料，也不提供签名后的安装包。需要真机安装时，请用自己的证书和 profile 对未签名 HAP 自行签装。
