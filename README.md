@@ -6,7 +6,7 @@
 
 ## 上游项目
 
-本项目改写自 [wlx219/huangguo-vip-app](https://github.com/wlx219/huangguo-vip-app)（Flutter 版黄果短剧 VIP 去广告版）。原生版本是其独立重写实现，不是简单移植。
+本项目参考 [wlx219/huangguo-vip-app](https://github.com/wlx219/huangguo-vip-app)（Flutter 版黄果短剧 VIP 去广告版）改写，使用 ArkTS / ArkUI 原生实现。
 
 ## 功能
 
